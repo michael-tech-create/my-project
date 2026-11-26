@@ -1,33 +1,25 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import AIAssistant from "@/components/ai/AIAssistant";
+import Providers from "./providers";
 
 export const metadata = {
-  title: "Campus SkillHub",
-  description: "help student with skills to put it to demand",
+  title: "Campus SkillHub | Skills, services and opportunities",
+  description:
+    "Discover student services and build a professional presence with Campus SkillHub, a campus-powered talent marketplace.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-          <Navbar/>
-          {children}
-          <Footer/>
-        
+      <body className="antialiased">
+        <Providers>
+          <Navbar />
+          <div className="min-h-[65vh]">{children}</div>
+          <Footer />
+          <AIAssistant />
+        </Providers>
       </body>
     </html>
   );

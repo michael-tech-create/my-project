@@ -1,157 +1,101 @@
-"use client";
-import { motion } from "framer-motion";
-import {
-  FaPhoneAlt,
-  FaEnvelope,
-  FaMapMarkerAlt,
-  FaUsers,
-  FaLaptopCode,
-  FaGraduationCap,
-} from "react-icons/fa";
+import Image from "next/image";
+import { FiArrowUpRight, FiCompass, FiLayers, FiUsers } from "react-icons/fi";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 
-// Variants for stagger animation
-const container = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.3,
-    },
+const principles = [
+  {
+    icon: FiCompass,
+    title: "Start close to home",
+    description: "Find useful skills and services within the campus community around you.",
   },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 50, scale: 0.9 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8 } },
-};
+  {
+    icon: FiLayers,
+    title: "Let the work speak",
+    description: "Give student talent a place to be discovered and professional experience to grow.",
+  },
+  {
+    icon: FiUsers,
+    title: "One student, many paths",
+    description: "A shared account can support learning, service work, community, and career goals.",
+  },
+];
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen text-gray-800 overflow-hidden">
-      {/* 🔥 Hero Section with floating text */}
-      <section className="relative h-[80vh] flex flex-col items-center justify-center text-center overflow-hidden px-6">
-        {/* Animated gradient background */}
-        <motion.div
-          initial={{ backgroundPosition: "0% 50%" }}
-          animate={{ backgroundPosition: "100% 50%" }}
-          transition={{ duration: 10, repeat: Infinity, repeatType: "reverse" }}
-          className="absolute inset-0 bg-gradient-to-r from-indigo-500 via-purple-600 to-pink-500 bg-[length:200%_200%]"
-        ></motion.div>
-
-        <div className="absolute inset-0 bg-black/50"></div>
-
-        {/* Floating heading */}
-        <motion.h1
-          animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 4, repeat: Infinity }}
-          className="relative z-10 text-5xl md:text-6xl font-extrabold text-white drop-shadow-lg"
-        >
-          Welcome to Campus SkillHub
-        </motion.h1>
-
-        {/* Parallax paragraph */}
-        <motion.p
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-          className="relative z-10 mt-6 text-lg md:text-xl max-w-3xl text-gray-200"
-        >
-          Your all-in-one platform for discovering talents, hiring skills, and
-          growing your network across campuses. A new generation of creators is
-          here 🚀.
-        </motion.p>
-      </section>
-
-      {/* Mission Section */}
-      <section className="relative py-20 px-6 bg-gray-50">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10"
-        >
-          {[
-            {
-              icon: <FaGraduationCap className="text-6xl text-indigo-600 mb-6" />,
-              title: "Student Empowerment",
-              text: "We give students real-world opportunities to showcase their talents, earn money, and gain confidence.",
-            },
-            {
-              icon: <FaLaptopCode className="text-6xl text-indigo-600 mb-6" />,
-              title: "Tech & Innovation",
-              text: "Our platform uses AI-driven skill matching, modern design, and real-time collaboration tools.",
-            },
-            {
-              icon: <FaUsers className="text-6xl text-indigo-600 mb-6" />,
-              title: "Community First",
-              text: "We are building a strong campus ecosystem where people connect, share, and grow together.",
-            },
-          ].map((card, i) => (
-            <motion.div
-              key={i}
-              variants={item}
-              whileHover={{
-                scale: 1.05,
-                rotate: [0, 1.5, -1.5, 0],
-              }}
-              transition={{ duration: 0.4 }}
-              className="p-8 bg-white rounded-2xl shadow-xl text-center"
-            >
-              <motion.div
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 3, repeat: Infinity }}
+    <main className="bg-page text-copy">
+      <section className="relative isolate overflow-hidden bg-[#17142e] text-white">
+        <div aria-hidden="true" className="absolute -right-40 -top-48 size-[34rem] rounded-full bg-[#765fe7]/30 blur-3xl" />
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 md:grid-cols-[1fr_0.8fr] md:items-center md:py-28 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-200">About Campus SkillHub</p>
+            <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-[-0.035em] sm:text-5xl">
+              Student talent deserves a place in the spotlight.
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-7 text-indigo-100/80 sm:text-lg">
+              Campus SkillHub is building a campus-powered marketplace and professional network where students can find services, share their work, and meet new opportunities.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="/#marketplace">
+                Explore services
+                <FiArrowUpRight aria-hidden="true" />
+              </Button>
+              <Button
+                className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+                href="/auth/login"
+                variant="secondary"
               >
-                {card.icon}
-              </motion.div>
-              <h2 className="text-2xl font-bold mb-3">{card.title}</h2>
-              <p className="text-gray-600">{card.text}</p>
-            </motion.div>
-          ))}
-        </motion.div>
-      </section>
-
-      {/* Contact Section with pop animation */}
-      <section className="relative py-20 px-6 bg-indigo-900 text-white">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1 }}
-          className="max-w-5xl mx-auto text-center"
-        >
-          <h2 className="text-4xl font-extrabold mb-6">Contact Us</h2>
-          <p className="max-w-2xl mx-auto mb-12 text-gray-300">
-            Have questions, ideas, or want to partner with us? Reach out — we’re
-            building the future of campus innovation and you can be part of it.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {[
-              {
-                icon: <FaPhoneAlt className="text-4xl text-indigo-300 mb-3" />,
-                text: "+234 800 123 4567",
-              },
-              {
-                icon: <FaEnvelope className="text-4xl text-indigo-300 mb-3" />,
-                text: "support@campusskillhub.com",
-              },
-              {
-                icon: <FaMapMarkerAlt className="text-4xl text-indigo-300 mb-3" />,
-                text: "Abuja, Nigeria",
-              },
-            ].map((info, i) => (
-              <motion.div
-                key={i}
-                whileHover={{ scale: 1.15, rotate: 2 }}
-                transition={{ duration: 0.3 }}
-                className="flex flex-col items-center"
-              >
-                {info.icon}
-                <p className="text-lg">{info.text}</p>
-              </motion.div>
-            ))}
+                Join the community
+              </Button>
+            </div>
           </div>
-        </motion.div>
+          <div className="relative mx-auto h-[330px] w-full max-w-[440px] overflow-hidden rounded-[2rem] border border-white/15 shadow-2xl sm:h-[400px]">
+            <Image
+              alt="Students working together on a campus project"
+              className="object-cover"
+              fill
+              priority
+              sizes="(max-width: 768px) 90vw, 420px"
+              src="/student.jpg"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#17142e]/80 via-transparent to-transparent" />
+            <p className="absolute bottom-6 left-6 right-6 text-xl font-semibold text-white">The next opportunity can start with the people around you.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-20 lg:px-8">
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">What we believe</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">More than a list of services.</h2>
+          <p className="mt-4 text-base leading-7 text-copy-muted">
+            We want the marketplace, student portfolios, professional connections, and career opportunities to feel like parts of one campus ecosystem.
+          </p>
+        </div>
+        <div className="mt-9 grid gap-4 md:grid-cols-3">
+          {principles.map(({ description, icon: Icon, title }) => (
+            <Card className="p-6 sm:p-7" key={title}>
+              <span className="grid size-11 place-items-center rounded-2xl bg-brand-soft text-xl text-brand">
+                <Icon aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 text-lg font-semibold">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-copy-muted">{description}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:pb-20 lg:px-8">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-brand-soft px-6 py-8 sm:px-9 md:flex-row md:items-center">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight">Find your place in the campus talent community.</h2>
+            <p className="mt-2 text-sm leading-6 text-copy-muted">Explore the current catalogue or sign in to continue.</p>
+          </div>
+          <Button href="/auth/login">
+            Get started
+            <FiArrowUpRight aria-hidden="true" />
+          </Button>
+        </div>
       </section>
     </main>
   );

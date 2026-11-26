@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { db } from "@/config/firebaseconfig";
 import { collection, query, orderBy, onSnapshot } from "firebase/firestore";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { FaCheckCircle, FaClock } from "react-icons/fa";
 
 export default function TransactionsPage() {

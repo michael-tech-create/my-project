@@ -1,8 +1,10 @@
 "use server";
 
 import { signIn } from "@/auth";
-import { AuthorizationCheck } from "@/config/authorization-checks";
-<AuthorizationCheck/>
+import { redirect } from "next/navigation";
+import { getAuthSetupStatus } from "@/lib/auth/config";
+
 export async function loginWithGoogle() {
-  return await signIn("google");
+  if (!getAuthSetupStatus().ready) redirect("/auth/login?setup=required");
+  return await signIn("google", { redirectTo: "/dashboard/profile" });
 }

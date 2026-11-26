@@ -1,56 +1,56 @@
-"use client"
 import Link from "next/link";
-import { FaFacebook } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
-import { FaInstagram } from "react-icons/fa6";
+import { FiArrowUpRight } from "react-icons/fi";
+
+const footerLinks = [
+  { href: "/#marketplace", label: "Marketplace" },
+  { href: "/dashboard/services", label: "Services" },
+  { href: "/dashboard/about", label: "About Campus SkillHub" },
+  { href: "/auth/login", label: "Create a profile" },
+];
 
 export default function Footer() {
   return (
-    <main className="bg-gray-900 text-gray-300 py-30 px-6">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-        
-        {/* Branding */}
-        <div>
-          <h2 className="text-2xl font-bold text-indigo-500">Campus SkillHub</h2>
-          <p className="mt-2 text-sm">
-            Connecting Skills, Empowering Students 🚀
+    <footer className="border-t border-line bg-surface text-copy">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-12 sm:px-6 md:grid-cols-[1.3fr_1fr] md:py-16 lg:px-8">
+        <div className="max-w-md">
+          <Link aria-label="Campus SkillHub home" className="inline-flex items-center gap-2.5" href="/">
+            <span className="grid size-9 place-items-center rounded-xl bg-brand text-sm font-black text-white dark:text-[#100f18]">
+              CS
+            </span>
+            <span className="text-lg font-bold tracking-tight">Campus SkillHub</span>
+          </Link>
+          <p className="mt-4 max-w-sm text-sm leading-6 text-copy-muted">
+            A campus-powered place to discover student services, share your work, and grow your next opportunity.
           </p>
         </div>
 
-        <div>
-          <h3 className="text-lg font-semibold text-white">Quick Links</h3>
-          <ul className="mt-3 space-y-2">
-            <Link href="/" className="hover:text-indigo-400"><li>Home</li></Link>
-            <Link href="/dashboard/services" className="hover:text-indigo-400"><li>Services</li></Link>
-            <Link href="/dashboard/about" className="hover:text-indigo-400"><li>About us</li></Link>
+        <nav aria-label="Footer navigation">
+          <h2 className="text-sm font-semibold">Explore</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {footerLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  className="inline-flex items-center gap-1 text-sm text-copy-muted transition hover:text-brand"
+                  href={link.href}
+                >
+                  {link.label}
+                  <FiArrowUpRight aria-hidden="true" className="opacity-60" />
+                </Link>
+              </li>
+            ))}
           </ul>
-        </div>
-
-        <div>
-          <h3 className="text-lg font-semibold text-white">Legal</h3>
-          <ul className="mt-3 space-y-2">
-            <li>Terms & Conditions</li>
-            <li>Privacy Policy</li>
-          </ul>
-        </div>
-
-       
-        <div>
-          <h3 className="text-lg font-semibold text-white">Follow Us</h3>
-          <div className="flex gap-4 mt-3">
-          <FaFacebook className="text-indigo-500" />
-          <FaXTwitter className="text-indigo-500" />
-          <FaInstagram className="text-indigo-500" />
-
-
-
-          </div>
-        </div>
+          <p className="mt-5 text-xs leading-5 text-copy-muted">
+            Terms and privacy pages are being prepared.
+          </p>
+        </nav>
       </div>
 
-      <div className="mt-8 border-t border-gray-700 pt-4 text-center text-sm">
-        © {new Date().getFullYear()} Campus SkillHub. All rights reserved.
+      <div className="border-t border-line">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-copy-muted sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+          <span>© {new Date().getFullYear()} Campus SkillHub</span>
+          <span>Built for student talent and campus communities.</span>
+        </div>
       </div>
-    </main>
+    </footer>
   );
 }

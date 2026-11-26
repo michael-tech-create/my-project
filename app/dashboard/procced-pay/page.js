@@ -2,7 +2,7 @@
 
 import { useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { db } from "@/config/firebaseconfig";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
